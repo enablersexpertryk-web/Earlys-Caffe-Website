@@ -13,28 +13,17 @@ export default defineConfig(() => {
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
-        name: 'copy-static-site-files',
+        name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          if (!fs.existsSync(distDir)) return;
-          const staticAssets = path.resolve(__dirname, 'assets');
-          if (fs.existsSync(staticAssets)) {
-            fs.cpSync(staticAssets, path.resolve(distDir, 'assets'), {recursive: true, force: true});
-          }
-          for (const file of ['style.css', 'script.js']) {
-            const srcFile = path.resolve(__dirname, file);
-            if (fs.existsSync(srcFile)) {
-              fs.copyFileSync(srcFile, path.resolve(distDir, file));
-            }
-          }
           const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distSrcAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distSrcAssets, {recursive: true, force: true});
+          const distAssets = path.resolve(distDir, 'src/assets');
+          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
         },
       },

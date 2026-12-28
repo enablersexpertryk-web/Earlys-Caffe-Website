@@ -4,19 +4,336 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Earle's Cafe — Bakers · Sweets · Cafe</title>
-    <meta name="description" content="Earle's Cafe — The Taste You Desire. Bakers, Sweets & Cafe with online ordering, point-of-sale billing, inventory, and store management." />
+    <meta name="description" content="Earle's Cafe Dari Sangi, Rahim Yar Khan — The Taste You Desire. Cakes, pastries, traditional sweets, bakery items, coffee & cafe menu." />
     <meta property="og:title" content="Earle's Cafe — Bakers · Sweets · Cafe" />
     <meta property="og:description" content="The Taste You Desire. Artisan bakery, traditional sweets, coffee & cafe menu." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/jpeg" href="/src/assets/images/earles_cafe_logo_1798392734999.jpg" />
-    <link rel="apple-touch-icon" href="/src/assets/images/earles_cafe_logo_1798392734999.jpg" />
+    <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+    <link rel="apple-touch-icon" href="./assets/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
-  <body class="bg-[#FFFDF7] text-[#222222] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <!-- Optional Promo Banner (populated live from Supabase settings if set) -->
+    <div id="promo-banner" class="promo-banner hidden no-print"></div>
+
+    <!-- Header -->
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a href="#top" class="brand-lockup">
+          <img id="header-logo" class="brand-logo brand-logo--nav" src="./assets/logo.jpg" alt="Earle's Cafe logo" width="38" height="38" />
+          <span id="header-brand-name" class="brand-title">Earle's Cafe</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#menu">Menu</a>
+          <a href="#categories">Categories</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="open-cart-btn" class="btn-cart" type="button" aria-label="Open shopping cart">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span id="header-cart-label">Cart (0)</span>
+          </button>
+          <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg id="icon-menu-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg id="icon-menu-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <a href="#menu" data-close-mobile>Menu</a>
+        <a href="#categories" data-close-mobile>Categories</a>
+        <a href="#about" data-close-mobile>About</a>
+        <a href="#contact" data-close-mobile>Contact</a>
+        <button id="mobile-track-btn" type="button">Track Order</button>
+      </div>
+    </header>
+
+    <main class="no-print">
+      <!-- Hero Section -->
+      <section id="top" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-text animate-rise">
+            <div class="hero-brand-row">
+              <img id="hero-logo" class="brand-logo brand-logo--hero" src="./assets/logo.jpg" alt="Earle's Cafe emblem" width="64" height="64" />
+              <div>
+                <p class="hero-eyebrow">Bakers · Sweets · Cafe</p>
+                <p id="hero-tagline" class="hero-tagline">The Taste You Desire</p>
+              </div>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">The Taste You Desire.</h1>
+            <div class="gold-rule"></div>
+
+            <p id="hero-subtitle" class="hero-subtitle">
+              Handcrafted cakes, fine bakery items, traditional sweets, and freshly brewed cafe favorites at Earle's Cafe, Rahim Yar Khan.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#menu" class="btn btn-orange">
+                Explore Menu
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button id="hero-track-btn" class="btn btn-gold-outline" type="button">Track Order</button>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-image-frame">
+              <img id="hero-image" src="./assets/hero-dusk.png" alt="Earle's Cafe storefront at dusk" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Menu & Catalog Section -->
+      <section id="menu" class="container menu-section">
+        <div class="menu-header">
+          <div>
+            <p class="eyebrow">Live Storefront Catalog</p>
+            <h2 class="section-title" style="margin-top: 6px;">Menu &amp; Bakery Selections</h2>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" class="input input--search" type="search" placeholder="Search cakes, sweets, coffee…" aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="collection-tabs" class="tabs-group" role="tablist" aria-label="Filter collections">
+            <button class="tab-btn is-active" data-collection="all" type="button">All Items</button>
+            <button class="tab-btn" data-collection="featured" type="button">Featured</button>
+            <button class="tab-btn" data-collection="new" type="button">New Arrivals</button>
+            <button class="tab-btn" data-collection="best" type="button">Best Sellers</button>
+            <button class="tab-btn" data-collection="offers" type="button">Special Offers</button>
+          </div>
+          <button id="clear-category-btn" class="clear-filter-btn hidden" type="button"></button>
+        </div>
+
+        <div id="products-container"></div>
+      </section>
+
+      <!-- Categories Directory Section -->
+      <section id="categories" class="categories-section">
+        <div class="container">
+          <div class="categories-header">
+            <div>
+              <p class="eyebrow">Browse By Category</p>
+              <h2 class="section-title section-title--md" style="margin-top: 6px;">Bakers, Sweets &amp; Cafe Departments</h2>
+            </div>
+            <p class="categories-helper">
+              Select any department below to filter the live menu and bakery selections above.
+            </p>
+          </div>
+          <div id="categories-grid" class="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- About / Story Section -->
+      <section id="about" class="container about-section">
+        <div class="about-grid">
+          <div class="about-images">
+            <div class="about-img-card">
+              <img id="about-image" src="./assets/about-interior.jpg" alt="Earle's Cafe patisserie interior" />
+            </div>
+            <div class="about-img-card">
+              <img id="collection-image" src="./assets/collection-mithai.jpg" alt="Earle's Cafe traditional sweets and cakes" />
+            </div>
+          </div>
+
+          <div class="about-content">
+            <div class="about-brand-row">
+              <img id="about-logo" class="brand-logo brand-logo--about" src="./assets/logo.jpg" alt="Earle's Cafe badge" width="42" height="42" />
+              <p class="eyebrow">Our Story</p>
+            </div>
+            <h2 id="about-title" class="section-title">Bakers · Sweets · Cafe</h2>
+            <div class="gold-rule gold-rule--sm"></div>
+            <p id="about-text" class="about-copy">
+              Serving Rahim Yar Khan from Pull Dari Sangi and Main Market Gulshan-e-Iqbal, Earle's Cafe crafts fresh celebration cakes, artisan pastries, pure traditional sweets, and specialty coffee every single day — ready for dine-in, takeaway, and doorstep delivery.
+            </p>
+            <div class="about-pillars">
+              <span>Freshly Baked Daily</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span>Traditional &amp; Fine Sweets</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span>Specialty Cafe Bar</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="testimonials-grid" class="testimonials-grid hidden"></div>
+      </section>
+
+      <!-- Location & Contact Section -->
+      <section id="contact" class="contact-section">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <div>
+              <p class="eyebrow">Visit Us</p>
+              <h2 class="section-title section-title--md" style="margin-top: 6px;">Location &amp; Contact</h2>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div>
+                  <p class="contact-label">Dari Sangi Branch (Main)</p>
+                  <p id="contact-address" class="contact-detail">Pull Dari Sangi, Rahim Yar Khan, Punjab, Pakistan</p>
+                  <p class="contact-sub">
+                    Also visit: <strong style="color: var(--emerald);">Main Market, Gulshan-e-Iqbal, Rahim Yar Khan</strong> ·
+                    <a class="font-mono" href="tel:+923252441113">+92 325 2441113</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <div>
+                  <p class="contact-label">Phone &amp; WhatsApp</p>
+                  <p class="contact-detail"><a id="contact-phone" class="font-mono" href="tel:+923032441113">+92 303 2441113</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <div>
+                  <p class="contact-label">Email</p>
+                  <p class="contact-detail"><a id="contact-email" href="mailto:earlescafe1@gmail.com">earlescafe1@gmail.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div style="width: 100%;">
+                  <p class="contact-label">Opening Hours</p>
+                  <ul id="contact-hours" class="hours-card">
+                    <li>Mon, Sat, Sun: 6:00 AM – 12:00 AM</li>
+                    <li>Tue–Thu: 6:00 AM – 11:30 PM</li>
+                    <li>Fri: 6:00 AM – 1:00 PM &amp; 2:00 PM – 11:30 PM</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a id="directions-link" class="btn btn-emerald" href="https://www.google.com/maps/place/Earle's+Cafe+Dari+Sangi/@28.3898547,70.2900835,13.74z/data=!4m10!1m2!2m1!1searls+cafe!3m6!1s0x39375df1d41a76b9:0x7b0124aaca5c25b9!8m2!3d28.3931558!4d70.3315882!15sCgplYXJscyBjYWZlWgwiCmVhcmxzIGNhZmWSAQZiYWtlcnmaASRDaGREU1VoTk1HOW5TMFZQWDJ4M1pGOUhaM1p0T1cxblJSQULgAQD6AQQIABA1!16s%2Fg%2F11j24n2_cm" target="_blank" rel="noopener noreferrer">
+                Get Directions
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              </a>
+              <a id="contact-whatsapp-link" class="btn btn-orange" href="https://wa.me/923032441113" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                WhatsApp
+              </a>
+              <a id="contact-instagram-link" class="btn-icon-outline" href="https://www.instagram.com/earles_cafe" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a id="contact-facebook-link" class="btn-icon-outline" href="https://web.facebook.com/Earlescafee" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <div class="map-frame">
+              <iframe
+                id="google-map-iframe"
+                title="Earle's Cafe Dari Sangi location map"
+                src="https://maps.google.com/maps?q=28.3931558,70.3315882&z=16&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img id="footer-logo" class="brand-logo brand-logo--footer" src="./assets/logo.jpg" alt="Earle's Cafe emblem" width="52" height="52" />
+            <div>
+              <p id="footer-brand-name" class="footer-brand-name">Earle's Cafe</p>
+              <p class="footer-brand-sub">Bakers · Sweets · Cafe</p>
+              <p id="footer-tagline" class="footer-brand-tag">The Taste You Desire</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-heading">Quick Menu</p>
+            <div class="footer-links">
+              <a href="#menu">Menu</a>
+              <a href="#categories">Categories</a>
+              <button id="footer-track-btn" type="button">Track Order</button>
+              <a href="#contact">Contact</a>
+              <button id="footer-admin-btn" class="footer-admin-btn" type="button">Admin &amp; POS</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-heading">Connect With Us</p>
+            <div class="footer-contact">
+              <a id="footer-phone" class="footer-contact-row" href="tel:+923032441113">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="font-mono">+92 303 2441113</span>
+              </a>
+              <a id="footer-email" class="footer-contact-row" href="mailto:earlescafe1@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>earlescafe1@gmail.com</span>
+              </a>
+              <div class="footer-socials">
+                <a id="footer-facebook" class="footer-contact-row" href="https://web.facebook.com/Earlescafee" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                <a id="footer-instagram" class="footer-contact-row" href="https://www.instagram.com/earles_cafe" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p id="footer-note">Earle's Cafe — Pull Dari Sangi, Rahim Yar Khan. The Taste You Desire.</p>
+          <p>The Taste You Desire</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Order Button -->
+    <a
+      id="whatsapp-float"
+      class="whatsapp-float no-print"
+      href="https://wa.me/923032441113?text=Assalam-o-Alaikum%20Earle's%20Cafe!%20I%20would%20like%20to%20place%20an%20order."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      <span class="whatsapp-float__label">WhatsApp Order</span>
+    </a>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+    <!-- Modal Mount Points -->
+    <div id="modal-root" class="no-print"></div>
+
+    <!-- Dedicated 80mm Thermal Print Receipt Container -->
+    <div id="thermal-print-area" class="thermal-print-area"></div>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "name": "Commerce & POS Suite",
+  "description": "Complete e-commerce storefront, point-of-sale billing, inventory control, order shipping, and business management system.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

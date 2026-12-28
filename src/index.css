@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-emerald-brand: #003B2B;
+  --color-emerald-deep: #00291E;
+  --color-gold-brand: #D4AF37;
+  --color-orange-brand: #E85B16;
+  --color-cream-brand: #FFFDF7;
+  --color-charcoal-brand: #222222;
+}
+
+@layer base {
+  :root {
+    --accent-color: #003B2B;
+    --brand-gold: #D4AF37;
+    --brand-orange: #E85B16;
+    --brand-cream: #FFFDF7;
+    --brand-charcoal: #222222;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--brand-cream);
+    color: var(--brand-charcoal);
+  }
+
+  .font-serif-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: subtleRise 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
